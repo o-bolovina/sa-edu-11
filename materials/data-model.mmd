@@ -1,0 +1,118 @@
+erDiagram
+    Usr["Пользователь LMS"] {
+        UUID user_id PK
+    }
+    Course["Запуск курса"] {
+        UUID course_id PK
+        UUID program_id
+        UUID teacher_id FK
+    }
+    Enr["Зачисление"] {
+        UUID enrollment_id PK
+        UUID course_id FK
+        UUID student_id FK "Пара course_id и student_id уникальна"
+        UUID tutor_id FK
+        BOOLEAN has_debt
+    }
+    Work["Работа студента"] {
+        UUID work_id PK
+        UUID enrollment_id FK
+        VARCHAR(80) lms_assignment_id "Пара enrollment_id и lms_assignment_id уникальна"
+        TIMESTAMP effective_due_at
+        TIMESTAMP submitted_at "NULL"
+        DECIMAL grade "DECIMAL(5,2), NULL"
+        DECIMAL attendance_pct "DECIMAL(5,2), NULL"
+        TIMESTAMP last_activity_at "NULL"
+        TIMESTAMP source_as_of
+    }
+    Run["Пакетный расчёт"] {
+        UUID run_id PK
+        UUID course_id FK
+        TIMESTAMP started_at
+        TIMESTAMP source_as_of "NULL"
+        VARCHAR(24) status
+    }
+    Sig["Сигнал риска"] {
+        UUID signal_id PK
+        UUID work_id FK, UK
+        UUID run_id FK
+        VARCHAR(64) input_hash
+        VARCHAR(32) rule_version
+        INTEGER priority
+        VARCHAR(32) status
+        BOOLEAN adjusted_by_exception
+        TIMESTAMP published_at "NULL"
+    }
+    Why["Причина сигнала"] {
+        UUID signal_id PK, FK
+        VARCHAR(40) rule_code PK
+        DECIMAL observed_value "DECIMAL(12,4)"
+        DECIMAL threshold_value "DECIMAL(12,4)"
+        VARCHAR(20) unit
+    }
+    Digest["Отправка дайджеста"] {
+        UUID tutor_id PK, FK
+        DATE work_date PK
+        VARCHAR(24) delivery_status
+        TIMESTAMP last_attempt_at "NULL"
+    }
+    Contact["Контакт со студентом"] {
+        UUID contact_id PK
+        UUID signal_id FK
+        UUID tutor_id FK
+        TIMESTAMP contacted_at
+        VARCHAR(40) outcome
+    }
+    Req["Заявка на исключение"] {
+        UUID request_id PK
+        UUID enrollment_id FK
+        VARCHAR(40) type_code
+        DATE starts_on
+        DATE ends_on
+        UUID document_ref "Ссылка на документ в защищённом архиве"
+        UUID submitted_by FK
+        UUID assignee_id FK
+        UUID verified_by FK "NULL"
+        TIMESTAMP verified_at "NULL"
+        TIMESTAMP created_at
+        TIMESTAMP review_due_at
+        VARCHAR(30) status
+        UUID decided_by FK "NULL"
+        TIMESTAMP decided_at "NULL"
+        VARCHAR(240) rejection_reason "NULL"
+    }
+    Scope["Работа в заявке"] {
+        UUID request_id PK, FK
+        UUID work_id PK, FK "Работа относится к тому же зачислению, что и заявка"
+    }
+    Audit["Запись аудита"] {
+        UUID audit_id PK
+        UUID actor_id FK "NULL"
+        VARCHAR(32) actor_role
+        UUID signal_id FK "NULL"
+        UUID request_id FK "NULL. Заполнено ровно одно из полей signal_id и request_id"
+        VARCHAR(48) action
+        TIMESTAMP happened_at
+    }
+    Usr ||--o{ Course : "teacher_id"
+    Course ||--o{ Enr : "course_id"
+    Usr ||--o{ Enr : "student_id"
+    Usr ||--o{ Enr : "tutor_id"
+    Enr ||--o{ Work : "enrollment_id"
+    Course ||--o{ Run : "course_id"
+    Work ||--o| Sig : "work_id"
+    Run ||--o{ Sig : "run_id"
+    Sig ||--|{ Why : "signal_id"
+    Sig ||--o{ Contact : "signal_id"
+    Usr ||--o{ Contact : "tutor_id"
+    Usr ||--o{ Digest : "tutor_id"
+    Enr ||--o{ Req : "enrollment_id"
+    Usr ||--o{ Req : "submitted_by"
+    Usr ||--o{ Req : "assignee_id"
+    Usr |o--o{ Req : "verified_by"
+    Usr |o--o{ Req : "decided_by"
+    Req ||--|{ Scope : "request_id"
+    Work ||--o{ Scope : "work_id"
+    Usr |o--o{ Audit : "actor_id"
+    Sig |o--o{ Audit : "signal_id"
+    Req |o--o{ Audit : "request_id"

@@ -1,0 +1,85 @@
+{
+  "demo_now": "2026-12-14T10:15:00+03:00",
+  "settings": {
+    "window_days": 30,
+    "inactivity_days_min": 7,
+    "attendance_pct_below": 60,
+    "active_limit_per_tutor": 10,
+    "max_age_hours": 24
+  },
+  "accounts": [
+    {
+      "user_id": "T-01",
+      "role": "tutor"
+    },
+    {
+      "user_id": "T-02",
+      "role": "tutor"
+    },
+    {
+      "user_id": "P-01",
+      "role": "teacher"
+    },
+    {
+      "user_id": "S-01",
+      "role": "student"
+    }
+  ],
+  "snapshot": {
+    "course_id": "C-11",
+    "course_name": "Основы анализа данных",
+    "teacher_id": "P-01",
+    "source_as_of": "2026-12-14T09:00:00+03:00",
+    "complete": true,
+    "works": [
+      {
+        "work_id": "W-101",
+        "student_id": "S-01",
+        "student_name": "Анна Орлова",
+        "tutor_id": "T-01",
+        "lms_assignment_id": "A-03",
+        "assignment_name": "ДЗ № 3. Сводные таблицы",
+        "effective_due_at": "2026-12-18T18:00:00+03:00",
+        "submitted_at": null,
+        "attendance_pct": 50,
+        "last_activity_at": "2026-12-06T09:00:00+03:00"
+      },
+      {
+        "work_id": "W-102",
+        "student_id": "S-02",
+        "student_name": "Илья Миронов",
+        "tutor_id": "T-01",
+        "lms_assignment_id": "A-03",
+        "assignment_name": "ДЗ № 3. Сводные таблицы",
+        "effective_due_at": "2026-12-18T18:00:00+03:00",
+        "submitted_at": null,
+        "attendance_pct": 60,
+        "last_activity_at": "2026-12-13T09:00:00+03:00"
+      },
+      {
+        "work_id": "W-103",
+        "student_id": "S-03",
+        "student_name": "Вера Белова",
+        "tutor_id": "T-01",
+        "lms_assignment_id": "A-03",
+        "assignment_name": "ДЗ № 3. Сводные таблицы",
+        "effective_due_at": "2026-12-18T18:00:00+03:00",
+        "submitted_at": "2026-12-13T16:00:00+03:00",
+        "attendance_pct": 45,
+        "last_activity_at": "2026-12-05T09:00:00+03:00"
+      },
+      {
+        "work_id": "W-104",
+        "student_id": "S-04",
+        "student_name": "Максим Лебедев",
+        "tutor_id": "T-02",
+        "lms_assignment_id": "A-03",
+        "assignment_name": "ДЗ № 3. Сводные таблицы",
+        "effective_due_at": "2026-12-18T18:00:00+03:00",
+        "submitted_at": null,
+        "attendance_pct": 80,
+        "last_activity_at": "2026-12-06T09:00:00+03:00"
+      }
+    ]
+  }
+}
