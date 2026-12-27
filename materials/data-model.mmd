@@ -63,10 +63,17 @@ erDiagram
         TIMESTAMP contacted_at
         VARCHAR(40) outcome
     }
+    ExceptionType["Тип исключения"] {
+    VARCHAR(40) type_code PK
+    VARCHAR(100) name
+    INTEGER review_sla_workdays
+    VARCHAR(40) decision_role
+    VARCHAR(40) escalation_role
+    }
     Req["Заявка на исключение"] {
         UUID request_id PK
         UUID enrollment_id FK
-        VARCHAR(40) type_code
+        VARCHAR(40) type_code FK
         DATE starts_on
         DATE ends_on
         UUID document_ref "Ссылка на документ в защищённом архиве"
@@ -75,7 +82,8 @@ erDiagram
         UUID verified_by FK "NULL"
         TIMESTAMP verified_at "NULL"
         TIMESTAMP created_at
-        TIMESTAMP review_due_at
+        TIMESTAMP review_due_at "Первоначальный срок рассмотрения"
+        TIMESTAMP escalated_at "NULL. Время передачи при просрочке"
         VARCHAR(30) status
         UUID decided_by FK "NULL"
         TIMESTAMP decided_at "NULL"
@@ -92,6 +100,8 @@ erDiagram
         UUID signal_id FK "NULL"
         UUID request_id FK "NULL. Заполнено ровно одно из полей signal_id и request_id"
         VARCHAR(48) action
+        UUID previous_assignee_id FK "NULL. Предыдущий ответственный"
+        UUID new_assignee_id FK "NULL. Новый ответственный"
         TIMESTAMP happened_at
     }
     Usr ||--o{ Course : "teacher_id"
@@ -116,3 +126,6 @@ erDiagram
     Usr |o--o{ Audit : "actor_id"
     Sig |o--o{ Audit : "signal_id"
     Req |o--o{ Audit : "request_id"
+    Usr |o--o{ Audit : "previous_assignee_id"
+    Usr |o--o{ Audit : "new_assignee_id"
+    ExceptionType ||--o{ Req : "type_code"
